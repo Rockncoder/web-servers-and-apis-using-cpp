@@ -79,9 +79,11 @@ COPY --from=builder /usr/local/lib/libbsoncxx.so.* /usr/local/lib/
 COPY --from=builder /usr/local/lib/libmongoc-1.0.so.* /usr/local/lib/
 COPY --from=builder /usr/local/lib/libbson-1.0.so.* /usr/local/lib/
 
-# Update the dynamic linker run-time bindings
-RUN ldconfig
+# Setup runtime environment
+RUN ldconfig && \
+    groupadd -r appuser && useradd -r -g appuser appuser && \
+    chown appuser:appuser /usr/local/bin/hello_crow
 
-# Expose the application port
+USER appuser
 EXPOSE 8080
 CMD ["/usr/local/bin/hello_crow"]
