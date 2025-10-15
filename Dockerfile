@@ -33,9 +33,7 @@ RUN cd /tmp && \
     cd mongo-cxx-driver/build && \
     cmake -DCMAKE_BUILD_TYPE=Release \
           -DCMAKE_INSTALL_PREFIX=${INSTALL_PREFIX} \
-          -DCMAKE_PREFIX_PATH=${INSTALL_PREFIX} \
-          -DBUILD_TESTING=OFF \
-          -DBSONCXX_POLY_USE_BOOST=1 .. && \
+          -DCMAKE_PREFIX_PATH=${INSTALL_PREFIX} .. && \
     make -j"$(nproc)" install && \
     rm -rf /tmp/mongo-cxx-driver
 
